@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{ menuOpen: false }">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLOM-AMOR-UF</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      background-color: #FFE9EF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    #container {
+      width: 90%;
+      max-width: 1200px;
+      min-height: 80vh;
+      border-radius: 20px;
+      background: #FFC9D7;
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+      position: relative;
+      padding: 40px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    h1.logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      margin: 0;
+    }
+
+    .menu-btn {
+      font-size: 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 28px;
+      height: 22px;
+      padding: 0;
+      z-index: 1001;
+    }
+
+    .menu-btn span {
+      display: block;
+      height: 3px;
+      background: #000;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .menu-btn.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+    .menu-btn.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-btn.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    .nav-panel {
+      position: absolute;
+      top: 0;
+      right: -250px;
+      height: 100%;
+      width: 220px;
+      background: #fff;
+      box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 80px 20px;
+      gap: 20px;
+      transition: right 0.4s ease;
+      z-index: 1000;
+    }
+
+    .nav-panel.active {
+      right: 0;
+    }
+
+    .nav-panel button {
+      background: transparent;
+      border: none;
+      font-size: 20px;
+      font-family: 'Montserrat', sans-serif;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      padding: 10px 0;
+      transition: color 0.3s;
+    }
+
+    .nav-panel button:hover {
+      color: #c94d72;
+    }
+
+    /* GIF inside nav */
+    .nav-gif {
+      position: absolute;
+      right: 0;       /* stick to the right edge */
+      top: 300px;      /* moved upwards */
+      max-width: 200px;  /* twice the previous size */
+      max-height: 200px;
+      z-index: 1001;
+    }
+
+    .nav-gif img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .hero {
+      text-align: center;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    .hero h2 {
+      font-size: 72px;
+      font-weight: 700;
+      letter-spacing: 20px;
+      color: #111;
+      margin: 0 0 30px 0;
+    }
+
+    .hero img {
+      max-height: 420px;
+      width: auto;
+      margin-bottom: 30px;
+      opacity: 0.8;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #333;
+      margin: 0 0 20px 0;
+      max-width: 500px;
+      line-height: 1.6;
+      padding-left: 5px;
+      padding-right: 5px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .hero-buttons a {
+      display: inline-block;
+      font-weight: 600;
+      color: #fff;
+      text-decoration: none;
+      background-color: #c94d72;
+      padding: 14px 36px;
+      border-radius: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: all 0.3s ease;
+    }
+
+    .hero-buttons a:hover {
+      background-color: #a73d5e;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+
+    .contact-info {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      font-size: 14px;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    .contact-info a {
+      text-decoration: none;
+      color: #444;
+    }
+
+    @media (max-width: 992px) {
+      #container { padding: 40px 25px; }
+      .hero h2 { font-size: 56px; letter-spacing: 12px; margin-bottom: 25px; }
+      .hero img { max-height: 350px; margin-bottom: 25px; }
+      .hero p { font-size: 16px; margin-bottom: 15px; padding-left: 5px; padding-right: 5px; }
+    }
+
+    @media (max-width: 768px) {
+      #container { padding: 20px 20px; }
+      .hero h2 { font-size: 42px; letter-spacing: 8px; margin-bottom: 20px; }
+      .hero img { max-height: 280px; margin-bottom: 20px; }
+      .hero p { font-size: 15px; margin-bottom: 15px; padding-left: 5px; padding-right: 5px; }
+      .hero-buttons a { padding: 12px 28px; font-size: 14px; }
+      .contact-info { font-size: 12px; left: 10px; }
+      .nav-gif { max-width: 80px; max-height: 80px; top: 25px; } /* smaller for mobile */
+    }
+
+    @media (max-width: 480px) {
+      #container { padding: 20px 15px; }
+      .hero h2 { font-size: 32px; letter-spacing: 5px; margin-bottom: 15px; }
+      .hero img { max-height: 220px; margin-bottom: 15px; }
+      .hero p { font-size: 14px; margin-bottom: 10px; padding-left: 3px; padding-right: 3px; }
+      .hero-buttons a { padding: 10px 22px; font-size: 13px; }
+      h1.logo { font-size: 20px; }
+      .nav-gif { max-width: 60px; max-height: 60px; top: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <header>
+      <h1 class="logo">BLOM-AMOR-UF</h1>
+      <button class="menu-btn" :class="{ 'active': menuOpen }" @click="menuOpen = !menuOpen">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <nav class="nav-panel" :class="{ 'active': menuOpen }">
+      <button @click="window.location.href='order.html'">Order</button>
+
+      <!-- GIF positioned to the right and higher -->
+      <div class="nav-gif">
+        <img src="gif-ezgif.com-rotate.gif" alt="Decorative GIF">
+      </div>
+    </nav>
+
+    <section class="hero">
+      <h2>B L O O M</h2>
+      <img src="middle.jpg" alt="Flower">
+      <p>Our aim is to inspire and bring elegance into your life with timeless floral beauty.</p>
+      <div class="hero-buttons">
+        <a href="products.html">Products</a>
+        <a href="info.html">About Us</a>
+      </div>
+    </section>
+
+    <div class="contact-info">
+      <p>
+        <a href="mailto:insert@gmail.com">insert@gmail.com</a><br>
+        +123 456 7890<br>
+        Cyber Gymnasiet
+      </p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{ menuOpen: false }">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLOM-AMOR-ORDER</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      background-color: #FFE9EF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh; 
+      font-family: 'Montserrat', sans-serif;
+      padding: 20px; /* padding for small screens */
+      box-sizing: border-box;
+    }
+
+    #container {
+      width: 100%;
+      max-width: 1200px;
+      min-height: 80vh;
+      border-radius: 20px;
+      background: #FFC9D7;
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+      position: relative;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    h1.logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      margin: 0;
+    }
+
+    .menu-btn {
+      font-size: 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 28px;
+      height: 22px;
+      padding: 0;
+      z-index: 1001;
+    }
+
+    .menu-btn span {
+      display: block;
+      height: 3px;
+      background: #000;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .menu-btn.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .menu-btn.active span:nth-child(2) { opacity: 0; }
+    .menu-btn.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    .nav-panel {
+      position: absolute;
+      top: 0;
+      right: -250px;
+      height: 100%;
+      width: 220px;
+      background: #fff;
+      box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 80px 20px;
+      gap: 20px;
+      transition: right 0.4s ease;
+      z-index: 1000;
+    }
+
+    .nav-panel.active { right: 0; }
+
+    .nav-panel a {
+      display: block;
+      font-size: 20px;
+      font-family: 'Montserrat', sans-serif;
+      color: #000;
+      text-decoration: none;
+      width: 100%;
+      padding: 10px 0;
+      transition: color 0.3s;
+    }
+
+    .nav-panel a:hover { color: #c94d72; }
+
+    /* GIF inside nav panel */
+    .nav-gif {
+      position: absolute;
+      right: 0;
+      top: 40%;
+      transform: translateY(-50%);
+      width: 200px;
+      height: 200px;
+    }
+
+    .nav-gif img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .order-form {
+      width: 100%;
+      max-width: 650px;
+      background: #fff0f5;
+      padding: 25px 30px;
+      border-radius: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-sizing: border-box;
+      margin-top: 20px;
+      flex-grow: 1;
+    }
+
+    .order-form input,
+    .order-form textarea,
+    .order-form select {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      width: 100%;
+      box-sizing: border-box;
+      resize: vertical;
+    }
+
+    .order-form label { font-weight: 500; color: #333; }
+
+    .order-form button {
+      background-color: #c94d72;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      align-self: center;
+      margin-top: 10px;
+    }
+
+    .order-form button:hover { background-color: #a73d5e; }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .checkbox-group input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; }
+
+    /* Responsive tweaks */
+    @media (max-width: 768px) {
+      #container {
+        padding: 20px;
+      }
+
+      h1.logo {
+        font-size: 22px;
+      }
+
+      .order-form {
+        padding: 20px;
+        font-size: 14px;
+      }
+
+      .order-form input,
+      .order-form textarea,
+      .order-form select {
+        font-size: 14px;
+      }
+
+      .nav-gif {
+        width: 120px;
+        height: 120px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 10px;
+      }
+
+      #container {
+        border-radius: 12px;
+        padding: 16px;
+      }
+
+      h1.logo {
+        font-size: 18px;
+      }
+
+      .order-form {
+        padding: 15px;
+        gap: 8px;
+      }
+
+      .order-form label {
+        font-size: 14px;
+      }
+
+      .order-form input,
+      .order-form textarea,
+      .order-form select {
+        font-size: 13px;
+        padding: 8px 10px;
+      }
+
+      .order-form button {
+        font-size: 14px;
+        padding: 10px 18px;
+      }
+
+      .nav-gif {
+        width: 80px;
+        height: 80px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <header>
+      <h1 class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">BLOM-AMOR-UF</a></h1>
+      <button class="menu-btn" :class="{ 'active': menuOpen }" @click="menuOpen = !menuOpen">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <nav class="nav-panel" :class="{ 'active': menuOpen }">
+      <a href="info.html">About Us</a>
+      <a href="products.html">Products</a>
+      <a href="index.html">Home</a>
+
+      <!-- GIF added -->
+      <div class="nav-gif">
+        <img src="gif-ezgif.com-rotate.gif" alt="Decorative GIF">
+      </div>
+    </nav>
+
+    <form class="order-form" action="https://formspree.io/f/your_form_id" method="POST">
+      <label for="name">Your Name</label>
+      <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+      <label for="email">Your Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+      <label for="flower">Flower Type</label>
+      <select id="flower" name="flower" required>
+        <option value="" disabled selected>Select flower</option>
+        <option value="roses">Roses</option>
+        <option value="lilies">Lilies</option>
+        <option value="peonies">Peonies</option>
+      </select>
+
+      <label for="quantity">Quantity</label>
+      <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="bouquet" name="bouquet" value="yes">
+        <label for="bouquet">Make it a bouquet</label>
+      </div>
+
+      <label for="ribbon">Ribbon Color</label>
+      <select id="ribbon" name="ribbon">
+        <option value="" disabled selected>Select ribbon color</option>
+        <option value="red">Red</option>
+        <option value="pink">Pink</option>
+        <option value="gold">Gold</option>
+        <option value="silver">Silver</option>
+      </select>
+
+      <label for="paper">Paper Color</label>
+      <select id="paper" name="paper">
+        <option value="" disabled selected>Select paper color</option>
+        <option value="white">White</option>
+        <option value="brown">Brown</option>
+        <option value="pink">Pink</option>
+        <option value="purple">Purple</option>
+      </select>
+
+      <label for="message">Additional Notes</label>
+      <textarea id="message" name="message" rows="3" placeholder="Any special requests..."></textarea>
+
+      <button type="submit">Place Order</button>
+    </form>
+  </div>
+</body>
+</html>

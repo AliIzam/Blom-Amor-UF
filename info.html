@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{ menuOpen: false }">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - BLOM-AMOR</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      background-color: #FFE9EF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    #container {
+      width: 90%;
+      max-width: 1200px;
+      min-height: 80vh;
+      border-radius: 20px;
+      background-image: url("background.jpg");
+      background-size: cover;        /* fill container */
+      background-position: center;   /* center image */
+      background-repeat: no-repeat;  /* no tiling */
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+      position: relative;
+      padding: 40px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    h1.logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      margin: 0;
+    }
+
+    .menu-btn {
+      font-size: 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 28px;
+      height: 22px;
+      padding: 0;
+      z-index: 1001;
+    }
+
+    .menu-btn span {
+      display: block;
+      height: 3px;
+      background: #000;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .menu-btn.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .menu-btn.active span:nth-child(2) { opacity: 0; }
+    .menu-btn.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    .nav-panel {
+      position: absolute;
+      top: 0;
+      right: -250px;
+      height: 100%;
+      width: 220px;
+      background: #fff;
+      box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 80px 20px;
+      gap: 20px;
+      transition: right 0.4s ease;
+      z-index: 1000;
+    }
+
+    .nav-panel.active { right: 0; }
+
+    .nav-panel button {
+      background: transparent;
+      border: none;
+      font-size: 20px;
+      font-family: 'Montserrat', sans-serif;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      padding: 10px 0;
+      transition: color 0.3s;
+    }
+
+    .nav-panel button:hover { color: #c94d72; }
+
+    /* GIF inside nav */
+    .nav-gif {
+      position: absolute;
+      right: 0; 
+      top: 40%; 
+      transform: translateY(-50%);
+      width: 200px;  
+      height: 200px; 
+      z-index: 1001;
+    }
+
+    .nav-gif img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .about-content {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 25px;
+      padding: 20px 0;
+    }
+
+    .about-content h2 {
+      font-size: 56px;
+      letter-spacing: 8px;
+      margin: 0;
+      font-weight: 700;
+      color: #111;
+    }
+
+    .about-content h2 .letter-r {
+      position: relative;
+      display: inline-block;
+    }
+
+    .about-content h2 .letter-r::before {
+      content: '';
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 30px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      margin-bottom: 6px;
+    }
+
+    .about-content p {
+      font-size: 18px;
+      color: #333;
+      max-width: 650px;
+      line-height: 1.6;
+      padding: 0 10px;
+    }
+
+    .about-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .about-buttons a {
+      display: inline-block;
+      font-weight: 600;
+      color: #fff;
+      text-decoration: none;
+      background-color: #c94d72;
+      padding: 14px 36px;
+      border-radius: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: all 0.3s ease;
+    }
+
+    .about-buttons a:hover {
+      background-color: #a73d5e;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+
+    .contact-info {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      font-size: 14px;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    .contact-info a { text-decoration: none; color: #444; }
+
+    @media (max-width: 768px) {
+      .about-content h2 { font-size: 42px; }
+      .about-content p { font-size: 16px; }
+      .about-buttons a { padding: 12px 28px; font-size: 14px; }
+      .nav-gif { width: 70px; height: 70px; top: 45%; }
+    }
+
+    @media (max-width: 480px) {
+      .about-content h2 { font-size: 32px; }
+      .about-content p { font-size: 14px; }
+      .about-buttons a { padding: 10px 22px; font-size: 13px; }
+      h1.logo { font-size: 20px; }
+      .nav-gif { width: 50px; height: 50px; top: 50%; }
+    }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <header>
+      <h1 class="logo"><a href="index.html" style="text-decoration:none; color: inherit;">BLOM-AMOR</a></h1>
+      <button class="menu-btn" :class="{ 'active': menuOpen }" @click="menuOpen = !menuOpen">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <nav class="nav-panel" :class="{ 'active': menuOpen }">
+      <button @click="window.location.href='products.html'">Products</button>
+      <button @click="window.location.href='index.html'">Home</button>
+
+      <!-- GIF on the right -->
+      <div class="nav-gif">
+        <img src="gif-ezgif.com-rotate.gif" alt="Decorative GIF">
+      </div>
+    </nav>
+
+    <section class="about-content">
+      <h2>About BLOM-AMOR-UF<span class="letter-r"></span></h2>
+<p>
+  At BLOM-AMOR, we are passionate about creating timeless floral designs that bring elegance and inspiration to your everyday life. 
+  As a proud UF company, we combine creativity, learning, and entrepreneurship in every project. 
+  Our team of expert florists hand-pick every bloom to ensure the highest quality and beauty.
+</p>      <div class="about-buttons">
+        <a href="products.html">Products</a>
+        <a href="index.html">Home</a>
+      </div>
+    </section>
+
+    <div class="contact-info">
+      <p>
+        <a href="mailto:insert@gmail.com">insert@gmail.com</a><br>
+        +123 456 7890<br>
+        Cyber Gymnasiet
+      </p>
+    </div>
+  </div>
+</body>
+</html>
